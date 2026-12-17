@@ -1,0 +1,52 @@
+{
+	"name": "vite-plugin-react-html-string",
+	"version": "0.1.0",
+	"description": "Import React components as self-contained HTML strings.",
+	"homepage": "https://github.com/kweyt/vite-plugin-react-html-string#readme",
+	"bugs": {
+		"url": "https://github.com/kweyt/vite-plugin-react-html-string/issues"
+	},
+	"license": "MIT",
+	"author": "Arseniy Ulikhin <aulikhin@kweyt.com>",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/kweyt/vite-plugin-react-html-string.git"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"types": "./dist/index.d.mts",
+	"exports": {
+		".": "./dist/index.mjs",
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "vp pack",
+		"check": "vp check",
+		"dev": "vp pack --watch",
+		"prepack": "vp run build",
+		"prepare": "vp config",
+		"test": "vp test",
+		"test:packed": "vpx tests/packed.mjs"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.5",
+		"typescript": "^7.0.2",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"peerDependencies": {
+		"vite": "^8.0.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0",
+			"onFail": "download"
+		}
+	}
+}
