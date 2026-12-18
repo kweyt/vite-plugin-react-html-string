@@ -2,6 +2,21 @@
 	"name": "vite-plugin-react-html-string",
 	"version": "0.1.0",
 	"description": "Import React components as self-contained HTML strings.",
+	"keywords": [
+		"html",
+		"html-string",
+		"iframe",
+		"jsx",
+		"mcp",
+		"mcp-apps",
+		"mcp-resource",
+		"react",
+		"single-file",
+		"tsx",
+		"vite",
+		"vite-plugin",
+		"webview"
+	],
 	"homepage": "https://github.com/kweyt/vite-plugin-react-html-string#readme",
 	"bugs": {
 		"url": "https://github.com/kweyt/vite-plugin-react-html-string/issues"
