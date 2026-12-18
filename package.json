@@ -1,6 +1,6 @@
 {
 	"name": "vite-plugin-react-html-string",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Import React components as self-contained HTML strings.",
 	"keywords": [
 		"html",
