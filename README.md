@@ -1,7 +1,8 @@
 # vite-plugin-react-html-string
 
-Import a React component as a self-contained HTML string with Vite 8.
-The consuming project needs `react` and `react-dom`.
+Import a React component as a self-contained HTML string with Vite.
+
+The plugin bundles the component, React, and imported CSS into one document. React renders the UI when the host loads the document and runs its inline script.
 
 ```ts
 // vite.config.ts
@@ -11,6 +12,15 @@ import { htmlString } from 'vite-plugin-react-html-string';
 export default defineConfig({ plugins: [htmlString()] });
 ```
 
-```ts
-import html from './App.tsx?html';
+```js
+import counterHtml from './Counter.jsx?html';
+
+console.log(counterHtml);
+// <!doctype html><meta charset="utf-8"><style>…</style>
+// <div id="root"></div><script>…</script>
 ```
+
+## Use cases
+
+- **MCP Apps:** Import a React component as HTML directly in your MCP server.
+- **Apps with iframes:** Embed a React component using `iframe.srcdoc`.
