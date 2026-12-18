@@ -1,14 +1,52 @@
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
-	staged: {
-		'*': 'vp check --fix',
+	fmt: {
+		singleQuote: true,
+		sortImports: {},
+		sortPackageJson: { sortScripts: true },
+		tabWidth: 4,
+		useTabs: true,
 	},
+
+	lint: {
+		categories: {
+			correctness: 'error',
+			nursery: 'warn',
+			pedantic: 'error',
+			perf: 'error',
+			restriction: 'error',
+			style: 'error',
+			suspicious: 'error',
+		},
+		jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+		options: {
+			typeAware: true,
+			typeCheck: true,
+		},
+		plugins: [
+			'eslint',
+			'import',
+			'jsx-a11y',
+			'node',
+			'oxc',
+			'promise',
+			'typescript',
+			'unicorn',
+			'vitest',
+			'jsdoc',
+		],
+		rules: {
+			'import/consistent-type-specifier-style': 'off',
+			'import/no-default-export': 'off',
+			'one-var': 'off',
+			'oxc/no-async-await': 'off',
+			'vitest/no-importing-vitest-globals': 'off',
+		},
+	},
+
 	pack: {
 		deps: {
-			// tsdown <0.23 compatibility: resolve external dependency subpaths.
-			// Remove to preserve subpath imports as written (the new default).
-			// https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
 			resolveDepSubpath: true,
 		},
 		dts: {
@@ -16,17 +54,8 @@ export default defineConfig({
 		},
 		exports: true,
 	},
-	lint: {
-		options: {
-			typeAware: true,
-			typeCheck: true,
-		},
-	},
-	fmt: {
-		singleQuote: true,
-		sortImports: {},
-		sortPackageJson: { sortScripts: true },
-		tabWidth: 4,
-		useTabs: true,
+
+	staged: {
+		'*': 'vp check --fix',
 	},
 });

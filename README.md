@@ -7,9 +7,10 @@ The plugin bundles the component, React, and imported CSS into one document. Rea
 ```ts
 // vite.config.ts
 import { defineConfig } from 'vite';
-import { htmlString } from 'vite-plugin-react-html-string';
+import htmlString from 'vite-plugin-react-html-string';
 
 export default defineConfig({ plugins: [htmlString()] });
+// Use htmlString({ query: 'embed' }) to import with ?embed instead of ?html.
 ```
 
 ```js
