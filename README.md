@@ -21,6 +21,24 @@ console.log(counterHtml);
 // <div id="root"></div><script>…</script>
 ```
 
+### TypeScript
+
+Add this reference to `vite-env.d.ts`:
+
+```ts
+/// <reference types="vite-plugin-react-html-string/client" />
+```
+
+Or include the types in `tsconfig.json`:
+
+```json
+{
+	"compilerOptions": {
+		"types": ["vite/client", "vite-plugin-react-html-string/client"]
+	}
+}
+```
+
 ## Use cases
 
 - **MCP Apps:** Import a React component as HTML directly in your MCP server.

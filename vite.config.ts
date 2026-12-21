@@ -39,6 +39,7 @@ export default defineConfig({
 		rules: {
 			'import/consistent-type-specifier-style': 'off',
 			'import/no-default-export': 'off',
+			'import/unambiguous': 'off',
 			'one-var': 'off',
 			'oxc/no-async-await': 'off',
 			'vitest/no-importing-vitest-globals': 'off',
@@ -52,7 +53,11 @@ export default defineConfig({
 		dts: {
 			generator: 'tsrs',
 		},
-		exports: true,
+		exports: {
+			customExports: {
+				'./client': { types: './client.d.ts' },
+			},
+		},
 	},
 
 	staged: {
