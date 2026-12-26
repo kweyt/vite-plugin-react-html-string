@@ -17,7 +17,9 @@ export default defineConfig({ plugins: [htmlString()] });
 import counterHtml from './Counter.jsx?html';
 
 console.log(counterHtml);
-// <!doctype html><meta charset="utf-8"><style>…</style>
+// <!doctype html><meta charset="utf-8">
+// <meta name="viewport" content="width=device-width, initial-scale=1">
+// <style>…</style>
 // <div id="root"></div><script>…</script>
 ```
 

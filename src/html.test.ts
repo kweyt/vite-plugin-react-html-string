@@ -6,7 +6,9 @@ describe('inline HTML modules', () => {
 	it('exports a complete HTML document when CSS is omitted', { timeout: 1000 }, () => {
 		expect.hasAssertions();
 
-		const html = `<!doctype html><meta charset="utf-8"><style></style>
+		const html = `<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style></style>
 <div id="root"></div><script>start()</script>`;
 
 		expect(renderHtmlModule('App.jsx', 'start()')).toBe(
